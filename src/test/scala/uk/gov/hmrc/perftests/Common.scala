@@ -18,22 +18,19 @@ package uk.gov.hmrc.perftests
 
 object Common {
 
-  val validMtdItId: String = "123456789012345"
-  val validNino: String = "NJ070957A"
-  val validNinoWithoutSuffix: String = "NJ070957"
-
-  val validReportId: String =  "a465c0b4-06e3-4fef-a555-16fd0877dc7c"
-  val correlationId: String =  "g5fht738957jfjf845jgjf855"
+  val validReportId: String = "a465c0b4-06e3-4fef-a555-16fd0877dc7c"
+  val correlationId: String = "g5fht738957jfjf845jgjf855"
 
   val calculationId: String = "111190b4-06e3-4fef-a555-6fd0877dc7ca"
 
   val commonHeaders: Map[String, String] =
-    Map("Accept" -> s"application/vnd.hmrc.1.0+json",
+    Map(
+      "Accept"        -> s"application/vnd.hmrc.1.0+json",
       "Authorization" -> s"#{bearerToken}",
-      "Content-Type" -> "application/json")
+      "Content-Type"  -> "application/json"
+    )
 
   val headersInsolvent: Map[String, String] =
-    Map("Accept" -> s"application/vnd.hmrc.1.0+json",
-      "Content-Type" -> "application/json")
+    Map("Accept" -> s"application/vnd.hmrc.1.0+json", "Content-Type" -> "application/json")
 
 }

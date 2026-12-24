@@ -18,5 +18,5 @@ package uk.gov.hmrc.perftests
 
 object AffinityGroup extends Enumeration {
   val Individual: AffinityGroup.Value = Value("individual")
-  val Agent: AffinityGroup.Value = Value("Agent")
+  val Agent: AffinityGroup.Value      = Value("Agent")
 }
