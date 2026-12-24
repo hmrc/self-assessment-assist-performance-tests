@@ -19,9 +19,11 @@ package uk.gov.hmrc.perftests
 object Feeder {
 
   def generateScenarioData: Iterator[Map[String, String]] =
-    Iterator.continually(Map(
-      "nino" -> RandomDataGenerator.generateNino,
-      "mtditid" -> RandomDataGenerator.generateMtdItId,
-      "credId" -> RandomDataGenerator.randomAlphanumeric(16)
-    ))
+    Iterator.continually(
+      Map(
+        "nino"    -> RandomDataGenerator.generateNino,
+        "mtditid" -> RandomDataGenerator.generateMtdItId,
+        "credId"  -> RandomDataGenerator.randomAlphanumeric(16)
+      )
+    )
 }

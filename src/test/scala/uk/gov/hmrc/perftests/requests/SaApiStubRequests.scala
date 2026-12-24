@@ -24,7 +24,7 @@ import uk.gov.hmrc.performance.conf.ServicesConfiguration
 
 object SaApiStubRequests extends ServicesConfiguration {
 
-  private val saApiStubBaseUrl: String          = baseUrlFor("mtd-sa-api-stub")
+  private val saApiStubBaseUrl: String    = baseUrlFor("mtd-sa-api-stub")
   private val insertIndividualUrl: String = s"$saApiStubBaseUrl/test-users/individuals"
 
   private val saApiStubHeaders: Map[CharSequence, String] = Map(

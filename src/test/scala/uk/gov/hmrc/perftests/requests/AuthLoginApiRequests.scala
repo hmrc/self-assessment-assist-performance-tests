@@ -42,7 +42,7 @@ object AuthLoginApiRequests extends ServicesConfiguration {
       .check(status is 201)
       .check(header(HttpHeaderNames.Authorization).saveAs("bearerToken"))
 
-  private def individualAuthPayload: String = {
+  private def individualAuthPayload: String =
     s"""
        |{
        |   "credId": "#{credId}",
@@ -68,9 +68,8 @@ object AuthLoginApiRequests extends ServicesConfiguration {
        |    }
        |}
   """.stripMargin
-  }
 
-  private def agentAuthPayload: String = {
+  private def agentAuthPayload: String =
     s"""
        | {
        |  "confidenceLevel": 200,
@@ -98,7 +97,6 @@ object AuthLoginApiRequests extends ServicesConfiguration {
        |    }
        |}
      """.stripMargin
-  }
 
   private def mtdSaEnrolment(mtditid: String): String =
     s"""
@@ -139,7 +137,7 @@ object AuthLoginApiRequests extends ServicesConfiguration {
        |      "identifiers": [
        |        {
        |          "key": "MTDITID",
-       |           "value": "${mtditid}"
+       |           "value": "$mtditid"
        |        }
        |      ],
        |      "delegatedAuthRule": "mtd-it-auth"
