@@ -20,8 +20,6 @@ import io.gatling.core.Predef._
 import io.gatling.http.Predef._
 import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
-import uk.gov.hmrc.perftests.Common.{validMtdItId, validNino}
-import uk.gov.hmrc.perftests.RandomDataGenerator._
 
 object AuthLoginApiRequests extends ServicesConfiguration {
 
@@ -47,12 +45,12 @@ object AuthLoginApiRequests extends ServicesConfiguration {
   private def individualAuthPayload: String = {
     s"""
        |{
-       |	 "credId": "${randomAlphanumeric(16)}",
+       |   "credId": "#{credId}",
        |   "affinityGroup": "Individual",
        |   "confidenceLevel": 200,
        |   "credentialStrength": "strong",
-       |   "nino": "$validNino",
-       |	 "enrolments": ${mtdSaEnrolment(validMtdItId)},
+       |   "nino": "#{nino}",
+       |   "enrolments": ${mtdSaEnrolment("#{mtditid}")},
        |   "itmpData": {
        |      "givenName": "Lisa",
        |      "middleName": "Nicole",
@@ -76,13 +74,13 @@ object AuthLoginApiRequests extends ServicesConfiguration {
     s"""
        | {
        |  "confidenceLevel": 200,
-       |  "nino": "$validNino",
+       |  "nino": "#{nino}",
        |  "credentialRole": "User",
        |  "affinityGroup": "Agent",
        |  "credentialStrength": "strong",
-       |  "credId": "${randomAlphanumeric(16)}",
+       |  "credId": "#{credId}",
        |  "enrolments": $agentServicesEnrolment,
-       |  "delegatedEnrolments": ${mtdSaDelegatedEnrolment(validMtdItId)},
+       |  "delegatedEnrolments": ${mtdSaDelegatedEnrolment("#{mtditid}")},
        |  "itmpData": {
        |      "givenName": "Lisa",
        |      "middleName": "Nicole",

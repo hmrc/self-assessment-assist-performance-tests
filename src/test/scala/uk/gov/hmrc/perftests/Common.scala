@@ -18,10 +18,6 @@ package uk.gov.hmrc.perftests
 
 object Common {
 
-  val validMtdItId: String = "123456789012345"
-  val validNino: String = "NJ070957A"
-  val validNinoWithoutSuffix: String = "NJ070957"
-
   val validReportId: String =  "a465c0b4-06e3-4fef-a555-16fd0877dc7c"
   val correlationId: String =  "g5fht738957jfjf845jgjf855"
 

@@ -21,13 +21,13 @@ import io.gatling.http.Predef._
 import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
 import uk.gov.hmrc.perftests.AffinityGroup
-import uk.gov.hmrc.perftests.Common.{calculationId, correlationId, validNino, validReportId}
+import uk.gov.hmrc.perftests.Common.{calculationId, correlationId, validReportId}
 
 object ReportRequests extends ServicesConfiguration {
 
   private val selfAssessmentBaseUrl: String = baseUrlFor("self-assessment-assist")
-  private val generateReportUrl: String = s"$selfAssessmentBaseUrl/reports/$validNino/2021-22/$calculationId"
-  private val acknowledgeReportUrl: String = s"$selfAssessmentBaseUrl/reports/acknowledge/$validNino/$validReportId/$correlationId"
+  private val generateReportUrl: String = s"$selfAssessmentBaseUrl/reports/#{nino}/2021-22/$calculationId"
+  private val acknowledgeReportUrl: String = s"$selfAssessmentBaseUrl/reports/acknowledge/#{nino}/$validReportId/$correlationId"
 
   private def bearerToken(bearerTokenFor: AffinityGroup.Value): String = bearerTokenFor match {
     case AffinityGroup.Individual => s"#{bearerToken}"

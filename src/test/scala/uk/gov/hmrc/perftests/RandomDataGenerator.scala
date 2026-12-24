@@ -16,7 +16,23 @@
 
 package uk.gov.hmrc.perftests
 
+import java.util.concurrent.atomic.AtomicLong
+import scala.util.Random.nextInt
+
 object RandomDataGenerator {
+
+  private val invalidNinoPrefixes: Set[String] = Set("BG", "GB", "NK", "KN", "TN", "NT", "ZZ")
+  private val validNinoPrefixes: Seq[String] = for {
+    first <- 'A' to 'Z' if !"DFIQUV".contains(first)
+    second <- 'A' to 'Z' if !"DFIOQUV".contains(second)
+    prefix = s"$first$second" if !invalidNinoPrefixes.contains(prefix)
+  } yield prefix
+  private val validNinoSuffixes: Seq[Char] = 'A' to 'D'
+  private val possibleNinoDigitSequences: Int = 1000000
+  private val ninosPerPrefix: Int = possibleNinoDigitSequences * validNinoSuffixes.size
+  private val ninoCapacity: Long = validNinoPrefixes.size.toLong * ninosPerPrefix
+  private val ninoStartingOffset: Long = nextInt(ninoCapacity.toInt).toLong
+  private val ninoCounter: AtomicLong = new AtomicLong(0)
 
   /**
     * Returns random string
@@ -25,4 +41,24 @@ object RandomDataGenerator {
     */
   def randomAlphanumeric(length: Int): String = scala.util.Random.alphanumeric.take(length).mkString
 
+  def generateMtdItId: String = "XTIT" + (1 to 11).map(_ => nextInt(10)).mkString
+
+  /**
+   * Uses an atomic counter to visit each valid NINO once, starting at a random offset. Uniqueness is guaranteed within
+   * one run, not across multiple.
+   * The index selects a prefix, a six-digit sequence and a suffix from the available combinations.
+   * @return a valid NINO
+   */
+  def generateNino: String = {
+    val count = ninoCounter.getAndIncrement()
+
+    require(count < ninoCapacity, "NINO generator exhausted")
+
+    val ninoIndex = (ninoStartingOffset + count) % ninoCapacity
+    val prefix = validNinoPrefixes((ninoIndex / ninosPerPrefix).toInt)
+    val digits = (ninoIndex / validNinoSuffixes.size) % possibleNinoDigitSequences
+    val suffix = validNinoSuffixes((ninoIndex % validNinoSuffixes.size).toInt)
+
+    prefix + digits + suffix
+  }
 }

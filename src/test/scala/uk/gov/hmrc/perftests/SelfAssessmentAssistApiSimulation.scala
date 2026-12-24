@@ -16,10 +16,15 @@
 
 package uk.gov.hmrc.perftests
 
+import io.gatling.core.Predef._
 import uk.gov.hmrc.performance.simulation.PerformanceTestRunner
-import uk.gov.hmrc.perftests.requests.{AuthLoginApiRequests, ReportRequests}
+import uk.gov.hmrc.perftests.requests.{AuthLoginApiRequests, ReportRequests, SaApiStubRequests}
 
 class SelfAssessmentAssistApiSimulation extends PerformanceTestRunner {
+
+  setup("insert-individual", "mtd-sa-api-stub-individual")
+    .withActions(feed(Feeder.generateScenarioData).actionBuilders: _*)
+    .withRequests(SaApiStubRequests.insertIndividual)
 
   setup("login-individual", "auth-login-api-individual").withRequests(AuthLoginApiRequests.insertAuthRecordIndividual)
   setup("login-agent", "auth-login-api-agent").withRequests(AuthLoginApiRequests.insertAuthRecordAgent)
