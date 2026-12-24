@@ -59,6 +59,6 @@ object RandomDataGenerator {
     val digits    = (ninoIndex / validNinoSuffixes.size) % possibleNinoDigitSequences
     val suffix    = validNinoSuffixes((ninoIndex % validNinoSuffixes.size).toInt)
 
-    prefix + digits + suffix
+    f"$prefix$digits%06d$suffix"
   }
 }
